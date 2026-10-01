@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DNotify Manager - Custom Notification Sounds & Smart Keyword Alerts</title>
-    <meta name="description" content="Assign custom ringtones, tunes, and alerts to specific notifications based on keywords. DNotify Manager keeps you informed of critical alerts instantly.">
+    <title>DNotify Manager - Smart Keyword Alerts & Live Internet Speed Meter</title>
+    <meta name="description" content="Assign custom ringtones to critical notifications, monitor live internet speed in status bar, and track 30-day data usage with 100% on-device privacy.">
 
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="DNotify Manager - Custom Notification Sounds & Alerts">
-    <meta property="og:description" content="Filter incoming notifications by keywords like 'Urgent' or 'Bank' and play distinct tunes instantly. 100% on-device & privacy focused.">
+    <meta property="og:title" content="DNotify Manager - Smart Keyword Alerts & Live Internet Speed Meter">
+    <meta property="og:description" content="Custom alert tunes for important notifications, live status bar speed meter, and 30-day data usage tracker. 100% local privacy.">
     <meta property="og:type" content="website">
 
     <!-- Google Fonts -->
@@ -45,31 +45,31 @@
             overflow-x: hidden;
         }
 
-        /* Container & Grid Helpers */
+        /* Container & Layout */
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
-        /* Ambient Glow Backgrounds */
+        /* Background Ambient Glow */
         .glow-bg {
             position: absolute;
-            width: 600px;
-            height: 600px;
+            width: 700px;
+            height: 700px;
             background: var(--accent-glow);
-            top: -150px;
+            top: -200px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 0;
             pointer-events: none;
         }
 
-        /* Header / Navbar */
+        /* Navbar Header */
         header {
             position: sticky;
             top: 0;
-            background: rgba(11, 15, 13, 0.85);
+            background: rgba(11, 15, 13, 0.88);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
             z-index: 100;
@@ -128,6 +128,7 @@
             color: var(--primary);
         }
 
+        /* Buttons & Badges */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -166,13 +167,6 @@
             color: var(--primary);
         }
 
-        /* Hero Section */
-        .hero {
-            position: relative;
-            padding: 90px 0 70px;
-            text-align: center;
-        }
-
         .badge {
             display: inline-flex;
             align-items: center;
@@ -187,13 +181,20 @@
             margin-bottom: 24px;
         }
 
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 3.4rem;
             font-weight: 800;
             line-height: 1.15;
             letter-spacing: -0.02em;
             margin-bottom: 20px;
-            max-width: 900px;
+            max-width: 920px;
             margin-left: auto;
             margin-right: auto;
         }
@@ -207,8 +208,9 @@
         .hero p {
             font-size: 1.2rem;
             color: var(--text-muted);
-            max-width: 680px;
+            max-width: 720px;
             margin: 0 auto 36px;
+            line-height: 1.7;
         }
 
         .hero-cta {
@@ -221,10 +223,11 @@
 
         /* Showcase Preview Frame */
         .preview-container {
-            margin-top: 60px;
-            position: relative;
+            margin-top: 50px;
             display: flex;
             justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
         }
 
         .phone-frame {
@@ -239,11 +242,31 @@
         }
 
         .phone-notch {
-            width: 100px;
-            height: 12px;
+            width: 110px;
+            height: 14px;
             background: #0B0F0D;
             border-radius: 10px;
-            margin: 0 auto 20px;
+            margin: 0 auto 16px;
+        }
+
+        .speed-bar-status {
+            background: rgba(23, 220, 155, 0.12);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+        }
+
+        .speed-val {
+            font-weight: 800;
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .notification-card {
@@ -253,12 +276,7 @@
             padding: 16px;
             text-align: left;
             margin-bottom: 12px;
-            animation: floatCard 4s ease-in-out infinite alternate;
-        }
-
-        @keyframes floatCard {
-            0% { transform: translateY(0px); }
-            100% { transform: translateY(-6px); }
+            transition: transform 0.3s ease;
         }
 
         .notif-header {
@@ -278,10 +296,10 @@
         }
 
         .notif-app-icon {
-            width: 18px;
-            height: 18px;
+            width: 20px;
+            height: 20px;
             background: var(--primary);
-            border-radius: 4px;
+            border-radius: 5px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -328,11 +346,16 @@
             background: #FF4D4D;
             color: #ffffff;
             border: none;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 6px;
             font-size: 0.75rem;
             font-weight: 700;
             cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .stop-btn:hover {
+            background: #e03838;
         }
 
         /* Features Section */
@@ -343,24 +366,24 @@
 
         .section-header {
             text-align: center;
-            max-width: 650px;
+            max-width: 700px;
             margin: 0 auto 60px;
         }
 
         .section-header h2 {
-            font-size: 2.4rem;
+            font-size: 2.5rem;
             font-weight: 800;
             margin-bottom: 16px;
         }
 
         .section-header p {
             color: var(--text-muted);
-            font-size: 1.05rem;
+            font-size: 1.1rem;
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 24px;
         }
 
@@ -382,7 +405,7 @@
         .feature-icon {
             width: 52px;
             height: 52px;
-            background: rgba(23, 220, 155, 0.1);
+            background: rgba(23, 220, 155, 0.12);
             border-radius: 14px;
             display: flex;
             align-items: center;
@@ -403,7 +426,7 @@
             line-height: 1.6;
         }
 
-        /* Interactive Simulator Section */
+        /* Simulator Section */
         .simulator-section {
             background: linear-gradient(180deg, rgba(20, 26, 23, 0) 0%, #111714 100%);
             border-top: 1px solid var(--border-color);
@@ -415,9 +438,35 @@
             border: 1px solid var(--border-color);
             border-radius: 24px;
             padding: 36px;
-            max-width: 800px;
+            max-width: 840px;
             margin: 0 auto;
             box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: rgba(23, 220, 155, 0.12);
+            border-color: var(--primary);
+            color: var(--primary);
         }
 
         .sim-form {
@@ -482,7 +531,7 @@
         /* How It Works Steps */
         .steps-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 24px;
         }
 
@@ -490,27 +539,28 @@
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 20px;
-            padding: 28px;
+            padding: 30px;
             position: relative;
         }
 
         .step-number {
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: 800;
             color: var(--primary);
-            opacity: 0.4;
+            opacity: 0.5;
             margin-bottom: 12px;
         }
 
         .step-card h3 {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .step-card p {
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            line-height: 1.6;
         }
 
         /* FAQ Accordion */
@@ -597,199 +647,216 @@
             color: var(--primary);
         }
 
-        /* Responsive Breakpoints */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.3rem; }
             .hero p { font-size: 1rem; }
             .nav-links { display: none; }
-            .section-header h2 { font-size: 1.8rem; }
+            .section-header h2 { font-size: 1.9rem; }
             .sim-box { padding: 24px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="glow-bg"></div>
+<div class="glow-bg"></div>
 
-    <!-- Header Navigation -->
-    <header>
-        <div class="container nav-content">
-            <a href="#" class="logo">
-                <div class="logo-icon">
-                    <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+<!-- Header Navigation -->
+<header>
+    <div class="container nav-content">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+            </div>
+            <span>DNotify Manager</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#simulator">Live Simulator</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="https://gsazu.github.io/notify-privacy-policy.io/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+        </ul>
+        <a href="https://play.google.com/store/apps/details?id=com.app.dnotifymanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            Get App
+        </a>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero container">
+    <div class="badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 16h2v2h-2zm0-6h2v4h-2z"/></svg>
+        Smart Alerts + Live Speed Meter & Data Tracker
+    </div>
+    <h1>Custom Ringtone Alerts & <span>Live Speed Meter</span></h1>
+    <p>Assign custom alert tunes to incoming notifications based on keywords like <strong>"Urgent"</strong>, <strong>"Bank Alert"</strong>, or <strong>"OTP"</strong> while monitoring live status bar internet speeds & 30-day data usage with 100% on-device privacy.</p>
+
+    <div class="hero-cta" id="download">
+        <a href="https://play.google.com/store/apps/details?id=com.app.dnotifymanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.7C3.3 2 3.1 2.5 3.1 3.2v17.5c0 .7.2 1.2.5 1.5l.1.1 9.8-9.8v-.2L3.6 1.7zm13.4 11.2l-3.2-3.2-9.8 9.8c.4.4 1.1.5 1.8.1l11.2-6.7zM17 12.9L20.5 11c.9-.5.9-1.4 0-1.9L17 7.2l-3.3 3.3 3.3 2.4zM4 3.7l9.8 9.8 3.2-3.2L5.8 3.6c-.7-.4-1.4-.3-1.8.1z"/></svg>
+            Get on Google Play
+        </a>
+        <a href="#simulator" class="btn btn-outline">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Try Live Simulator
+        </a>
+    </div>
+
+    <!-- Phone Preview Frame -->
+    <div class="preview-container">
+        <div class="phone-frame">
+            <div class="phone-notch"></div>
+
+            <!-- Live Speed Bar Banner -->
+            <div class="speed-bar-status">
+                <div class="speed-val">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+                    <span>2.8 MB/s ↓</span>
+                    <span style="opacity: 0.6; font-weight: normal; margin-left: 4px;">420 KB/s ↑</span>
                 </div>
-                <span>DNotify Manager</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#features">Features</a></li>
-                <li><a href="#simulator">Live Simulator</a></li>
-                <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="#faq">FAQ</a></li>
-                <li><a href="https://gsazu.github.io/notify-privacy-policy.io/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
-            </ul>
-            <a href="https://play.google.com/store/apps/details?id=com.app.dnotifymanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                Get App
-            </a>
-        </div>
-    </header>
+                <span style="color: var(--primary); font-weight: 700; font-size: 0.75rem;">LIVE TRACKER</span>
+            </div>
 
-    <!-- Hero Section -->
-    <section class="hero container">
-        <div class="badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 16h2v2h-2zm0-6h2v4h-2z"/></svg>
-            Never Miss Important Notifications
-        </div>
-        <h1>Custom Alert Tunes for Your <span>Critical Notifications</span></h1>
-        <p>Set personalized ringtones or alarms for incoming notifications based on keywords like <strong>"Urgent"</strong>, <strong>"Bank Alert"</strong>, or <strong>"OTP"</strong>. Filter noise, stay focused, and respond instantly.</p>
-
-        <div class="hero-cta" id="download">
-            <a href="https://play.google.com/store/apps/details?id=com.app.dnotifymanager" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.7C3.3 2 3.1 2.5 3.1 3.2v17.5c0 .7.2 1.2.5 1.5l.1.1 9.8-9.8v-.2L3.6 1.7zm13.4 11.2l-3.2-3.2-9.8 9.8c.4.4 1.1.5 1.8.1l11.2-6.7zM17 12.9L20.5 11c.9-.5.9-1.4 0-1.9L17 7.2l-3.3 3.3 3.3 2.4zM4 3.7l9.8 9.8 3.2-3.2L5.8 3.6c-.7-.4-1.4-.3-1.8.1z"/></svg>
-                Get on Google Play
-            </a>
-            <a href="#simulator" class="btn btn-outline">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                Try Live Simulator
-            </a>
-        </div>
-
-        <!-- Animated Phone Preview Frame -->
-        <div class="preview-container">
-            <div class="phone-frame">
-                <div class="phone-notch"></div>
-
-                <div class="notification-card">
-                    <div class="notif-header">
-                        <div class="notif-app">
-                            <div class="notif-app-icon">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#002114"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
-                            </div>
-                            <span>Banking App</span>
+            <!-- Notification Card Sample -->
+            <div class="notification-card">
+                <div class="notif-header">
+                    <div class="notif-app">
+                        <div class="notif-app-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#002114"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
                         </div>
-                        <span class="notif-time">Just now</span>
+                        <span>Banking App</span>
                     </div>
-                    <div class="notif-title">Bank Alert: Salary Credited</div>
-                    <div class="notif-body">Your account XXX1234 has been credited with $2,500.00.</div>
-                    <div class="tune-bar">
-                        <div class="tune-info">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-                            Playing: Chime Alert Ringtone
-                        </div>
-                        <button class="stop-btn" onclick="alert('Demo: Sound stopped!')">STOP TUNE</button>
-                    </div>
+                    <span class="notif-time">Just now</span>
                 </div>
-
-                <div class="notification-card" style="opacity: 0.6; transform: scale(0.96);">
-                    <div class="notif-header">
-                        <div class="notif-app">
-                            <div class="notif-app-icon" style="background:#404944;">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#ffffff"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                            </div>
-                            <span>Email Client</span>
-                        </div>
-                        <span class="notif-time">2m ago</span>
+                <div class="notif-title">Bank Alert: Salary Credited</div>
+                <div class="notif-body">Your account XXX1234 has been credited with $2,500.00.</div>
+                <div class="tune-bar">
+                    <div class="tune-info">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                        Playing: Loud Chime Ringtone
                     </div>
-                    <div class="notif-title">Urgent: Project Approval Required</div>
-                    <div class="notif-body">Please review the updated agreement before end of day.</div>
+                    <button class="stop-btn" onclick="alert('Demo: Alert tune stopped!')">STOP TUNE</button>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Features Section -->
-    <section class="section container" id="features">
+            <div class="notification-card" style="opacity: 0.65; transform: scale(0.97);">
+                <div class="notif-header">
+                    <div class="notif-app">
+                        <div class="notif-app-icon" style="background:#404944;">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#ffffff"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                        <span>Work Email</span>
+                    </div>
+                    <span class="notif-time">3m ago</span>
+                </div>
+                <div class="notif-title">Urgent: Server Maintenance Notice</div>
+                <div class="notif-body">Scheduled downtime starts in 15 minutes.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section container" id="features">
+    <div class="section-header">
+        <h2>Designed for Complete Notification & Speed Control</h2>
+        <p>DNotify Manager combines powerful keyword alert triggers with real-time network speed telemetry.</p>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </div>
+            <h3>Smart Keyword Scan Engine</h3>
+            <p>Scans notification title, body, or both. Choose match strategies (Contains, Exact Match, Starts With, Ends With) and case-sensitivity rules.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            </div>
+            <h3>Custom Tones & Volume Control</h3>
+            <p>Assign custom audio ringtones, alarm sound effects, or system tones with volume controls, vibration toggles, and duration limits (1 to 30s).</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+            </div>
+            <h3>Live Internet Speed Meter</h3>
+            <p>Displays real-time download & upload bandwidth (KB/s or MB/s) directly in your Android status bar and notification panel every 1 second.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            </div>
+            <h3>30-Day Data Usage & Signal Tracker</h3>
+            <p>Track Wi-Fi and Mobile Cellular data usage with daily history breakdowns, signal metrics, and 30-day cumulative usage counters.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            </div>
+            <h3>100% On-Device Local Privacy</h3>
+            <p>Your notification text and data usage logs stay encrypted in your device's local database. No cloud server uploads, ever.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+            </div>
+            <h3>Log History & Rule Tester</h3>
+            <p>Inspect historical logs, deep-link directly into target apps, and use the built-in Rule Tester to verify triggers before activating rules.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Simulator Section -->
+<section class="section simulator-section" id="simulator">
+    <div class="container">
         <div class="section-header">
-            <h2>Designed for Precision Alerting</h2>
-            <p>DNotify Manager gives you complete control over which notifications get your immediate audio attention.</p>
+            <h2>Try the Interactive Simulator</h2>
+            <p>Simulate keyword notification alert triggers or test the live internet speed status bar indicator.</p>
         </div>
 
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                </div>
-                <h3>Smart Keyword Scan</h3>
-                <p>Scans notification titles & text body instantly. Matches keywords case-insensitively so you never miss an alert regardless of formatting.</p>
+        <div class="sim-box">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('alerts')">Notification Alert Simulator</button>
+                <button class="tab-btn" onclick="switchTab('speed')">Speed Meter Simulator</button>
             </div>
 
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-                </div>
-                <h3>Custom Ringtones & Tunes</h3>
-                <p>Assign distinct system ringtones, alarms, or audio files to different keywords (e.g. loud alarm for emergencies, subtle chime for OTPs).</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg>
-                </div>
-                <h3>One-Tap Silence Controller</h3>
-                <p>Playing a long ringtone? A prominent 'STOP' button appears right inside Android's notification shade for instant silencing.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
-                </div>
-                <h3>Auto Boot & Background Service</h3>
-                <p>Runs reliably in the background without battery strain. Automatically resumes protection whenever your phone restarts.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
-                </div>
-                <h3>100% On-Device Privacy</h3>
-                <p>Your notification text never leaves your device. No cloud processing, no telemetry on message content. Zero privacy compromise.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
-                </div>
-                <h3>Rule Log & History</h3>
-                <p>Track which notifications triggered sound rules with organized history logs, helping you fine-tune your keyword triggers.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive Simulator -->
-    <section class="section simulator-section" id="simulator">
-        <div class="container">
-            <div class="section-header">
-                <h2>Try the Keyword Trigger Simulator</h2>
-                <p>Type a test notification or click a preset to simulate how DNotify Manager catches keywords and plays audio alerts.</p>
-            </div>
-
-            <div class="sim-box">
+            <!-- Tab 1: Alert Simulator -->
+            <div id="simAlertContent">
                 <div class="sim-form">
                     <div class="input-group">
-                        <label>Active Rule Keywords in DNotify Manager:</label>
+                        <label>Select Keyword Rule Preset:</label>
                         <div class="presets">
                             <span class="preset-chip" onclick="setPreset('Urgent', 'Urgent: Server status down in Region East')">"Urgent"</span>
                             <span class="preset-chip" onclick="setPreset('Bank', 'Bank Alert: Transaction of $450 processed')">"Bank"</span>
                             <span class="preset-chip" onclick="setPreset('OTP', 'Your OTP code is 849201. Valid for 5 mins')">"OTP"</span>
-                            <span class="preset-chip" onclick="setPreset('Alarm', 'ALARM: High memory usage threshold exceeded')">"Alarm"</span>
+                            <span class="preset-chip" onclick="setPreset('Salary', 'Salary Alert: Month End Credit Successful')">"Salary"</span>
                         </div>
                     </div>
 
                     <div class="input-group">
-                        <label for="simNotification">Simulated Incoming Notification Text:</label>
+                        <label for="simNotification">Simulated Notification Text:</label>
                         <input type="text" id="simNotification" class="sim-input" value="Bank Alert: Transaction of $450 processed">
                     </div>
 
                     <button class="btn btn-primary" onclick="runSimulation()" style="width: 100%; justify-content: center; padding: 14px;">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                        Simulate Incoming Notification
+                        Simulate Notification Arrival
                     </button>
                 </div>
 
-                <!-- Live Simulation Output Box -->
+                <!-- Simulation Output -->
                 <div id="simResult" style="display:none; text-align: left; background: #0B0F0D; border: 1px solid var(--primary); border-radius: 16px; padding: 20px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-                        <span style="font-size: 0.8rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Match Detected!</span>
+                        <span style="font-size: 0.8rem; color: var(--primary); font-weight: 700; text-transform: uppercase;">Match Detected!</span>
                         <span id="simMatchRule" style="font-size: 0.8rem; color: var(--text-muted);">Matched Keyword: "Bank"</span>
                     </div>
                     <div id="simTextOutput" style="font-size: 1rem; font-weight: 700; color: #ffffff; margin-bottom: 12px;"></div>
@@ -802,202 +869,244 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- How It Works Section -->
-    <section class="section container" id="how-it-works">
-        <div class="section-header">
-            <h2>3 Easy Steps to Start</h2>
-            <p>Get set up in under 60 seconds with simple instructions.</p>
-        </div>
+            <!-- Tab 2: Speed Meter Simulator -->
+            <div id="simSpeedContent" style="display:none;">
+                <div class="sim-form">
+                    <div class="input-group">
+                        <label>Select Network Simulation Speed:</label>
+                        <div class="presets">
+                            <span class="preset-chip" onclick="setSpeedSim(450, 80)">450 KB/s (Browsing)</span>
+                            <span class="preset-chip" onclick="setSpeedSim(3200, 450)">3.2 MB/s (HD Streaming)</span>
+                            <span class="preset-chip" onclick="setSpeedSim(12500, 1800)">12.5 MB/s (High Speed Download)</span>
+                        </div>
+                    </div>
 
-        <div class="steps-grid">
-            <div class="step-card">
-                <div class="step-number">01</div>
-                <h3>Grant Notification Access</h3>
-                <p>Enable Android's Notification Listener permission so the app can read incoming notification headers & body text.</p>
-            </div>
-
-            <div class="step-card">
-                <div class="step-number">02</div>
-                <h3>Set Unrestricted Battery</h3>
-                <p>Select 'Unrestricted' under battery settings to ensure Android keeps the sound receiver active even when the app is closed.</p>
-            </div>
-
-            <div class="step-card">
-                <div class="step-number">03</div>
-                <h3>Add Keyword & Choose Sound</h3>
-                <p>Tap '+' in DNotify Manager, type your keyword (e.g., "Bank"), pick a tune or custom ringtone, and tap Add!</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="section container" id="faq">
-        <div class="section-header">
-            <h2>Frequently Asked Questions</h2>
-            <p>Everything you need to know about DNotify Manager.</p>
-        </div>
-
-        <div class="faq-list">
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-question">
-                    <span>How does DNotify Manager catch notifications?</span>
-                    <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                </div>
-                <div class="faq-answer">
-                    DNotify Manager uses Android's official <code>NotificationListenerService</code> API. It inspects incoming notification titles and content against your defined rules locally on your device.
-                </div>
-            </div>
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-question">
-                    <span>Does the app send my notification data anywhere?</span>
-                    <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                </div>
-                <div class="faq-answer">
-                    No! All notification processing occurs 100% locally on your phone. DNotify Manager never uploads, stores, or transmits your messages to any server. Read our <a href="https://gsazu.github.io/notify-privacy-policy.io/" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">Privacy Policy</a> for full commitments.
-                </div>
-            </div>
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-question">
-                    <span>Why should I set Battery to Unrestricted?</span>
-                    <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                </div>
-                <div class="faq-answer">
-                    Android aggressive battery optimizations can pause background services. Setting DNotify Manager to 'Unrestricted' ensures your sound alerts play instantly even when your phone is sleeping or the app UI is closed.
-                </div>
-            </div>
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-question">
-                    <span>Can I stop long playing ringtones easily?</span>
-                    <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                </div>
-                <div class="faq-answer">
-                    Yes! When a tune plays, DNotify Manager inserts a clear notification card with a prominent "STOP" button into your status shade. Tapping "STOP" instantly silences the audio.
-                </div>
-            </div>
-
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <div class="faq-question">
-                    <span>Is keyword matching case-sensitive?</span>
-                    <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                </div>
-                <div class="faq-answer">
-                    No, matching is case-insensitive. A keyword rule for "bank" will match "Bank", "BANK", or "bank".
+                    <div style="background: #0B0F0D; border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; text-align: center; margin-top: 10px;">
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">Simulated Status Bar Notification Panel:</div>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--primary-light);" id="speedDisplayVal">3.2 MB/s ↓ | 450 KB/s ↑</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Today's Data Usage: <strong style="color: #ffffff;">1.42 GB (Wi-Fi)</strong> | <strong style="color: #ffffff;">350 MB (Mobile)</strong></div>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-content">
-            <div>
-                <strong>DNotify Manager</strong> &copy; 2026. All rights reserved.
+<!-- How It Works Section -->
+<section class="section container" id="how-it-works">
+    <div class="section-header">
+        <h2>3 Steps to Complete Control</h2>
+        <p>Set up DNotify Manager in under 60 seconds.</p>
+    </div>
+
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Grant Notification Access</h3>
+            <p>Enable Notification Listener permission so the app can catch incoming notification titles and text content locally.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Set Unrestricted Battery</h3>
+            <p>Select 'Unrestricted' battery optimization to keep sound alerts responsive and live speed updates smooth in the background.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Add Rules & Enable Speed Meter</h3>
+            <p>Add custom keywords (e.g., "Bank"), pick ringtones, and toggle the Live Internet Speed Meter from the app toolbar!</p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section container" id="faq">
+    <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Common questions about DNotify Manager features, permissions, and privacy.</p>
+    </div>
+
+    <div class="faq-list">
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>How does DNotify Manager detect notifications?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
             </div>
-            <div class="footer-links">
-                <a href="#features">Features</a>
-                <a href="#simulator">Simulator</a>
-                <a href="https://gsazu.github.io/notify-privacy-policy.io/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-                <a href="mailto:dilbagaps@gmail.com" target="_blank" rel="noopener noreferrer">Contact Support</a>
+            <div class="faq-answer">
+                DNotify Manager uses Android's official <code>NotificationListenerService</code> API to inspect incoming notification titles and body text against your defined rules locally on your device.
             </div>
         </div>
-    </footer>
 
-    <!-- Interactive Scripts -->
-    <script>
-        // Web Audio Synthesizer for live simulator
-        let audioCtx = null;
-        let activeOscillator = null;
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>How does the Live Internet Speed Meter work?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </div>
+            <div class="faq-answer">
+                The speed meter uses a light foreground service (`FOREGROUND_SERVICE_SPECIAL_USE` & `DATA_SYNC`) to read system network throughput counters every second and render live KB/s or MB/s icons directly in your Android status bar.
+            </div>
+        </div>
 
-        function setPreset(keyword, sampleText) {
-            document.getElementById('simNotification').value = sampleText;
-            runSimulation(keyword);
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Is my notification data or browsing history uploaded anywhere?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </div>
+            <div class="faq-answer">
+                No! All notification processing and speed meter tallies occur 100% locally on your phone. DNotify Manager never uploads, sells, or transmits your messages or browsing traffic. Read our <a href="https://gsazu.github.io/notify-privacy-policy.io/" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">Privacy Policy</a>.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Can I stop long playing ringtones quickly?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </div>
+            <div class="faq-answer">
+                Yes! When an alert sound triggers, a prominent "STOP TUNE" action button is automatically displayed in your notification panel for one-tap silencing.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>Can I set rules for specific apps like WhatsApp or Banking apps?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </div>
+            <div class="faq-answer">
+                Yes! When creating or editing a rule, you can select whether it applies to "All Apps" or target specific installed applications.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container footer-content">
+        <div>
+            <strong>DNotify Manager</strong> &copy; 2026. All rights reserved.
+        </div>
+        <div class="footer-links">
+            <a href="#features">Features</a>
+            <a href="#simulator">Simulator</a>
+            <a href="https://gsazu.github.io/notify-privacy-policy.io/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+            <a href="mailto:dilbagaps@gmail.com">Contact Support</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Interactive Scripts -->
+<script>
+    let audioCtx = null;
+    let activeOscillator = null;
+
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        if (tabName === 'alerts') {
+            document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            document.getElementById('simAlertContent').style.display = 'block';
+            document.getElementById('simSpeedContent').style.display = 'none';
+        } else {
+            document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            document.getElementById('simAlertContent').style.display = 'none';
+            document.getElementById('simSpeedContent').style.display = 'block';
+        }
+    }
+
+    function setPreset(keyword, sampleText) {
+        document.getElementById('simNotification').value = sampleText;
+        runSimulation(keyword);
+    }
+
+    function setSpeedSim(downKb, upKb) {
+        const valBox = document.getElementById('speedDisplayVal');
+        if (downKb >= 1000) {
+            valBox.textContent = (downKb / 1000).toFixed(1) + ' MB/s ↓ | ' + upKb + ' KB/s ↑';
+        } else {
+            valBox.textContent = downKb + ' KB/s ↓ | ' + upKb + ' KB/s ↑';
+        }
+    }
+
+    function runSimulation(forcedKeyword) {
+        const inputVal = document.getElementById('simNotification').value;
+        const resBox = document.getElementById('simResult');
+        const outputText = document.getElementById('simTextOutput');
+        const matchRule = document.getElementById('simMatchRule');
+        const tuneStatus = document.getElementById('tuneStatus');
+
+        if (!inputVal.trim()) {
+            alert('Please enter notification text to simulate.');
+            return;
         }
 
-        function runSimulation(forcedKeyword) {
-            const inputVal = document.getElementById('simNotification').value;
-            const resBox = document.getElementById('simResult');
-            const outputText = document.getElementById('simTextOutput');
-            const matchRule = document.getElementById('simMatchRule');
-            const tuneStatus = document.getElementById('tuneStatus');
+        const keywords = ['urgent', 'bank', 'otp', 'salary', 'alarm'];
+        let detected = forcedKeyword;
 
-            if (!inputVal.trim()) {
-                alert('Please enter notification text to simulate.');
-                return;
-            }
-
-            const keywords = ['urgent', 'bank', 'otp', 'alarm', 'important', 'salary'];
-            let detected = forcedKeyword;
-
-            if (!detected) {
-                const lower = inputVal.toLowerCase();
-                for (let k of keywords) {
-                    if (lower.includes(k)) {
-                        detected = k;
-                        break;
-                    }
+        if (!detected) {
+            const lower = inputVal.toLowerCase();
+            for (let k of keywords) {
+                if (lower.includes(k)) {
+                    detected = k;
+                    break;
                 }
-            }
-
-            if (!detected) {
-                detected = "Keyword Match";
-            }
-
-            resBox.style.display = 'block';
-            outputText.textContent = inputVal;
-            matchRule.textContent = 'Matched Rule: "' + detected.toUpperCase() + '"';
-            tuneStatus.textContent = 'Playing custom alert tune for ' + detected + '...';
-
-            playChimeSound();
-        }
-
-        function playChimeSound() {
-            try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-
-                if (activeOscillator) {
-                    activeOscillator.stop();
-                }
-
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
-                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15); // A5
-
-                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
-
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.8);
-                activeOscillator = osc;
-            } catch (e) {
-                console.log('Audio playback prevented by browser policy until user gesture.');
             }
         }
 
-        function stopSimAudio() {
+        if (!detected) {
+            detected = "Keyword Match";
+        }
+
+        resBox.style.display = 'block';
+        outputText.textContent = inputVal;
+        matchRule.textContent = 'Matched Rule: "' + detected.toUpperCase() + '"';
+        tuneStatus.textContent = 'Playing custom alert tune for ' + detected + '...';
+
+        playChimeSound();
+    }
+
+    function playChimeSound() {
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
             if (activeOscillator) {
                 activeOscillator.stop();
-                activeOscillator = null;
             }
-            document.getElementById('tuneStatus').textContent = 'Tune stopped.';
-        }
 
-        function toggleFaq(element) {
-            element.classList.toggle('active');
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15);
+
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.8);
+            activeOscillator = osc;
+        } catch (e) {
+            console.log('Audio playback prevented by browser policy until user gesture.');
         }
-    </script>
+    }
+
+    function stopSimAudio() {
+        if (activeOscillator) {
+            activeOscillator.stop();
+            activeOscillator = null;
+        }
+        document.getElementById('tuneStatus').textContent = 'Tune stopped.';
+    }
+
+    function toggleFaq(element) {
+        element.classList.toggle('active');
+    }
+</script>
 </body>
 </html>
